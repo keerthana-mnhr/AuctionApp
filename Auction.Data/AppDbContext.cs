@@ -1,4 +1,4 @@
-﻿using AuctionApp.Data.Entities;
+﻿using AuctionApp.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;

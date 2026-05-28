@@ -77,7 +77,7 @@ namespace AuctionApp.Data.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Bids");
+                    b.ToTable("Bids", (string)null);
                 });
 
             modelBuilder.Entity("AuctionApp.Data.Entities.User", b =>
@@ -102,7 +102,7 @@ namespace AuctionApp.Data.Migrations
 
                     b.HasKey("UserId");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("AuctionApp.Data.Entities.Bid", b =>

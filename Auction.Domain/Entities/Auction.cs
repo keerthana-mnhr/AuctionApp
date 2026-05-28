@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace AuctionApp.Data.Entities
+namespace AuctionApp.Domain.Entities
 {
     public class Auction
     {

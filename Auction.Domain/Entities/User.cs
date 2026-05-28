@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text;
 
-namespace AuctionApp.Data.Entities
+namespace AuctionApp.Domain.Entities
 {
     public class User
     {
