@@ -22,7 +22,7 @@ namespace AuctionApp.Data.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("AuctionApp.Data.Entities.Auction", b =>
+            modelBuilder.Entity("AuctionApp.Domain.Entities.Auction", b =>
                 {
                     b.Property<int>("AuctionId")
                         .ValueGeneratedOnAdd()
@@ -49,12 +49,17 @@ namespace AuctionApp.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
                     b.HasKey("AuctionId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Auctions");
                 });
 
-            modelBuilder.Entity("AuctionApp.Data.Entities.Bid", b =>
+            modelBuilder.Entity("AuctionApp.Domain.Entities.Bid", b =>
                 {
                     b.Property<int>("BidId")
                         .ValueGeneratedOnAdd()
@@ -68,6 +73,9 @@ namespace AuctionApp.Data.Migrations
                     b.Property<int>("AuctionId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime>("BidDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
@@ -77,10 +85,10 @@ namespace AuctionApp.Data.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Bids", (string)null);
+                    b.ToTable("Bids");
                 });
 
-            modelBuilder.Entity("AuctionApp.Data.Entities.User", b =>
+            modelBuilder.Entity("AuctionApp.Domain.Entities.User", b =>
                 {
                     b.Property<int>("UserId")
                         .ValueGeneratedOnAdd()
@@ -102,18 +110,29 @@ namespace AuctionApp.Data.Migrations
 
                     b.HasKey("UserId");
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("AuctionApp.Data.Entities.Bid", b =>
+            modelBuilder.Entity("AuctionApp.Domain.Entities.Auction", b =>
                 {
-                    b.HasOne("AuctionApp.Data.Entities.Auction", "Auction")
+                    b.HasOne("AuctionApp.Domain.Entities.User", "User")
+                        .WithMany("Auctions")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("AuctionApp.Domain.Entities.Bid", b =>
+                {
+                    b.HasOne("AuctionApp.Domain.Entities.Auction", "Auction")
                         .WithMany("Bids")
                         .HasForeignKey("AuctionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("AuctionApp.Data.Entities.User", "User")
+                    b.HasOne("AuctionApp.Domain.Entities.User", "User")
                         .WithMany("Bids")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -124,13 +143,15 @@ namespace AuctionApp.Data.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("AuctionApp.Data.Entities.Auction", b =>
+            modelBuilder.Entity("AuctionApp.Domain.Entities.Auction", b =>
                 {
                     b.Navigation("Bids");
                 });
 
-            modelBuilder.Entity("AuctionApp.Data.Entities.User", b =>
+            modelBuilder.Entity("AuctionApp.Domain.Entities.User", b =>
                 {
+                    b.Navigation("Auctions");
+
                     b.Navigation("Bids");
                 });
 #pragma warning restore 612, 618

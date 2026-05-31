@@ -50,15 +50,12 @@ namespace AuctionApp.Core.Services
                 };
             }
 
-            var token = GenerateJwtToken(
-     
-            user.UserName,
-            user.Email
-        );
+            var token = GenerateJwtToken(user.UserId, user.UserName, user.Email);
 
             return new LoginResponseDto
             {
                 IsSuccess = true,
+                UserId = user.UserId,
                 UserName = user.UserName,
                 Email = user.Email,
                 Token = token
@@ -68,7 +65,6 @@ namespace AuctionApp.Core.Services
 
         public async Task<LoginResponseDto> RegisterAsync(RegisterRequestDto requestDto)
         {
-            // Check if user already exists
             var existingUser = await _userRepo.GetUserByEmailAsync(requestDto.Email);
             if (existingUser != null)
             {
@@ -78,10 +74,8 @@ namespace AuctionApp.Core.Services
                 };
             }
 
-            // Hash password
             var hashedPassword = _passwordService.HashPassword(requestDto.Password);
 
-            // Create new user
             var newUser = new User
             {
                 UserName = requestDto.UserName,
@@ -92,19 +86,19 @@ namespace AuctionApp.Core.Services
             _context.Users.Add(newUser);
             await _context.SaveChangesAsync();
 
-            // Generate token
-            var token = GenerateJwtToken(newUser.UserName, newUser.Email);
+            var token = GenerateJwtToken(newUser.UserId, newUser.UserName, newUser.Email);
 
             return new LoginResponseDto
             {
                 IsSuccess = true,
+                UserId = newUser.UserId,
                 UserName = newUser.UserName,
                 Email = newUser.Email,
                 Token = token
             };
         }
 
-        private string GenerateJwtToken( string name, string email)
+        private string GenerateJwtToken(int userId, string name, string email)
         {
             var jwtSection = _configuration.GetSection("Jwt");
             var jwtKey = jwtSection["Key"] ?? "ReplaceWithASecureKey";
@@ -117,7 +111,7 @@ namespace AuctionApp.Core.Services
             var claims = new List<Claim>
             {
                 new Claim(JwtRegisteredClaimNames.Sub, email),
-                
+                new Claim("uid", userId.ToString()),
                 new Claim("name", name),
                 new Claim("email", email)
             };

@@ -9,13 +9,12 @@ namespace AuctionApp.Domain.Entities
         public int BidId { get; set; }
         public decimal Amount { get; set; }
 
+        public DateTime BidDate { get; set; }
+
         public int UserId { get; set; }
-        public User User { get; set; } = new User();
+        public User User { get; set; } = null!;
 
         public int AuctionId { get; set; }
-        public Auction Auction { get; set; } 
-
-
-
+        public Auction Auction { get; set; } = null!;
     }
 }

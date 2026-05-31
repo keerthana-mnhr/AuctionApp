@@ -20,6 +20,9 @@ namespace AuctionApp.Domain.Entities
 
         public DateTime AucEndDate { get; set; }
 
+        public int UserId { get; set; }
+        public User User { get; set; } = null!;
+
         public ICollection<Bid> Bids { get; set; }  = new List<Bid>();
 
 
