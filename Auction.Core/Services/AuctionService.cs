@@ -49,11 +49,7 @@ namespace AuctionApp.Core.Services
             return MapToDto(createdAuction);
         }
 
-        public async Task<List<AuctionDto>> GetUserAuctionsAsync(int userId)
-        {
-            var auctions = await _auctionRepository.GetAuctionsByUserIdAsync(userId);
-            return auctions.Select(MapToDto).ToList();
-        }
+       
 
         private static AuctionDto MapToDto(Auction auction)
         {

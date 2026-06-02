@@ -8,6 +8,6 @@ namespace AuctionApp.Data.Interface
         Task<List<Auction>> GetOpenAuctionsAsync();
         Task<List<Auction>> SearchAuctionsByTitleAsync(string title);
         Task<Auction> CreateAuctionAsync(Auction auction);
-        Task<List<Auction>> GetAuctionsByUserIdAsync(int userId);
+       
     }
 }

@@ -75,17 +75,6 @@ namespace AuctionApp.Api.Controllers
             return CreatedAtAction(nameof(GetAuctionById), new { id = auction.AuctionId }, auction);
         }
 
-        [HttpGet("user/my-auctions")]
-        public async Task<IActionResult> GetMyAuctions()
-        {
-            var userIdClaim = User.FindFirst("uid")?.Value;
-            if (!int.TryParse(userIdClaim, out var userId))
-            {
-                return Unauthorized(new { message = "Invalid user ID" });
-            }
-
-            var auctions = await _auctionService.GetUserAuctionsAsync(userId);
-            return Ok(auctions);
-        }
+        
     }
 }

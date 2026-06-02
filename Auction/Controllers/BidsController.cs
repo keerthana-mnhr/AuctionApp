@@ -26,18 +26,7 @@ namespace AuctionApp.Api.Controllers
             return Ok(bids);
         }
 
-        [HttpGet("{id}")]
-        [AllowAnonymous]
-        public async Task<IActionResult> GetBidById(int id)
-        {
-            var bid = await _bidService.GetBidByIdAsync(id);
-            if (bid == null)
-            {
-                return NotFound(new { message = "Bid not found" });
-            }
-
-            return Ok(bid);
-        }
+        
 
         [HttpPost("auction/{auctionId}")]
         public async Task<IActionResult> CreateBid(int auctionId, [FromBody] CreateBidDto createBidDto)
@@ -61,7 +50,7 @@ namespace AuctionApp.Api.Controllers
             try
             {
                 var bid = await _bidService.CreateBidAsync(auctionId, userId, createBidDto);
-                return CreatedAtAction(nameof(GetBidById), new { id = bid.BidId }, bid);
+                return CreatedAtAction(nameof(CreateBid), new { id = bid.BidId }, bid);
             }
             catch (InvalidOperationException ex)
             {
@@ -69,25 +58,6 @@ namespace AuctionApp.Api.Controllers
             }
         }
 
-        [HttpGet("auction/{auctionId}/can-bid")]
-        public async Task<IActionResult> CanUserBid(int auctionId)
-        {
-            var userIdClaim = User.FindFirst("uid")?.Value;
-            if (!int.TryParse(userIdClaim, out var userId))
-            {
-                return Unauthorized(new { message = "Invalid user ID" });
-            }
-
-            var canBid = await _bidService.CanUserBidAsync(auctionId, userId);
-            return Ok(new { canBid });
-        }
-
-        [HttpGet("auction/{auctionId}/highest-bid")]
-        [AllowAnonymous]
-        public async Task<IActionResult> GetHighestBid(int auctionId)
-        {
-            var highestBid = await _bidService.GetHighestBidAmountAsync(auctionId);
-            return Ok(new { highestBid });
-        }
+       
     }
 }

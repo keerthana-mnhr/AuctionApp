@@ -8,6 +8,5 @@ namespace AuctionApp.Core.Interfaces
         Task<List<AuctionDto>> GetOpenAuctionsAsync();
         Task<List<AuctionDto>> SearchAuctionsByTitleAsync(string title);
         Task<AuctionDto> CreateAuctionAsync(CreateAuctionDto createAuctionDto, int userId);
-        Task<List<AuctionDto>> GetUserAuctionsAsync(int userId);
     }
 }

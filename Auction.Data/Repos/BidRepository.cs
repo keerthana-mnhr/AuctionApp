@@ -13,14 +13,7 @@ namespace AuctionApp.Data.Repos
             _context = context;
         }
 
-        public async Task<Bid?> GetBidByIdAsync(int id)
-        {
-            return await _context.Bids
-                .Include(b => b.User)
-                .Include(b => b.Auction)
-                .FirstOrDefaultAsync(b => b.BidId == id);
-        }
-
+       
         public async Task<List<Bid>> GetBidsByAuctionIdAsync(int auctionId)
         {
             return await _context.Bids

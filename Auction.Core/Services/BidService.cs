@@ -16,11 +16,7 @@ namespace AuctionApp.Core.Services
             _auctionRepository = auctionRepository;
         }
 
-        public async Task<BidDto?> GetBidByIdAsync(int id)
-        {
-            var bid = await _bidRepository.GetBidByIdAsync(id);
-            return bid == null ? null : MapToDto(bid);
-        }
+       
 
         public async Task<List<BidDto>> GetBidsByAuctionIdAsync(int auctionId)
         {
@@ -67,30 +63,8 @@ namespace AuctionApp.Core.Services
             return MapToDto(createdBid);
         }
 
-        public async Task<bool> CanUserBidAsync(int auctionId, int userId)
-        {
-            var auction = await _auctionRepository.GetAuctionByIdAsync(auctionId);
-            if (auction == null)
-            {
-                return false;
-            }
-
-            // User cannot bid if they created the auction
-            if (auction.UserId == userId)
-            {
-                return false;
-            }
-
-            // User can only bid if auction is open
-            var now = DateTime.UtcNow;
-            return auction.AucEndDate > now;
-        }
-
-        public async Task<decimal?> GetHighestBidAmountAsync(int auctionId)
-        {
-            var highestBid = await _bidRepository.GetHighestBidForAuctionAsync(auctionId);
-            return highestBid?.Amount;
-        }
+       
+       
 
         private static BidDto MapToDto(Bid bid)
         {

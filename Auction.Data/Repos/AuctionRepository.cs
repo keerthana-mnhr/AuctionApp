@@ -54,15 +54,6 @@ namespace AuctionApp.Data.Repos
                 .FirstAsync(a => a.AuctionId == auction.AuctionId);
         }
 
-        public async Task<List<Auction>> GetAuctionsByUserIdAsync(int userId)
-        {
-            return await _context.Auctions
-                .Include(a => a.User)
-                .Include(a => a.Bids)
-                    .ThenInclude(b => b.User)
-                .Where(a => a.UserId == userId)
-                .OrderByDescending(a => a.AucStratDate)
-                .ToListAsync();
-        }
+       
     }
 }
